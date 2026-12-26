@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+from importlib.metadata import version
 from types import SimpleNamespace
 from unittest import mock
 
@@ -64,14 +65,14 @@ def _add(url: str = "https://example.com") -> None:
 def test_version_flag_prints_version_and_exits_zero():
     result = runner.invoke(cli_app, ["--version"])
     assert result.exit_code == 0
-    assert "1.7.8" in _stdout(result)
+    assert version("linkcovery") in _stdout(result)
     assert "██" not in _stdout(result)  # no banner
 
 
 def test_version_stdout_is_clean():
     result = runner.invoke(cli_app, ["--version"])
     lines = [line for line in _stdout(result).splitlines() if line.strip()]
-    assert lines[0] == "linkcovery 1.7.8"
+    assert lines[0] == f"linkcovery {version('linkcovery')}"
     assert "github.com/arian24b/linkcovery" in lines[1]
 
 
